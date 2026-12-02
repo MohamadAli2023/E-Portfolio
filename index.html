@@ -764,6 +764,126 @@
     .hero-video-pill-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     .hero-video-pill-btn svg { width: 12px; height: 12px; display: block; fill: currentColor; }
 
+    /* Interactive Beat 4 CTA Overlay (synced to video Beat 4: 9.05s - 11.75s) */
+    .hero-video-cta-overlay {
+      position: absolute;
+      top: 61%;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.5vw, 20px);
+      width: min(92%, 680px);
+      z-index: 6;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.34s linear;
+    }
+    .hero-video-cta-overlay.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    .hero-video-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(7px, 0.9vw, 12px);
+      padding: clamp(10px, 1.25vw, 18px) clamp(18px, 2.3vw, 34px);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: clamp(0.76rem, 1.25vw, 1.06rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-video-cta-btn--tech {
+      background: #FFFFFF;
+      color: #191C1F;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .hero-video-cta-btn--tech:hover {
+      background: #F4F7FC;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(0, 117, 235, 0.26);
+    }
+    .hero-video-cta-btn--creative {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .hero-video-cta-btn--creative:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.48);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(245, 158, 11, 0.22);
+    }
+    .hero-video-cta-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .hero-video-cta-btn:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 3px;
+    }
+    .hero-video-cta-btn .cta-dot {
+      width: clamp(7px, 0.65vw, 10px);
+      height: clamp(7px, 0.65vw, 10px);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .hero-video-cta-btn .cta-dot--tech {
+      background: #0075EB;
+      box-shadow: 0 0 0 4px rgba(0, 117, 235, 0.18);
+    }
+    .hero-video-cta-btn .cta-dot--creative {
+      background: #F59E0B;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+    }
+    .hero-video-cta-btn .cta-arrow {
+      width: clamp(13px, 1.15vw, 17px);
+      height: clamp(13px, 1.15vw, 17px);
+      flex-shrink: 0;
+      opacity: 0.78;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .hero-video-cta-btn:hover .cta-arrow {
+      transform: translateY(2px);
+      opacity: 1;
+    }
+    @media (max-width: 640px) {
+      .hero-video-cta-overlay {
+        top: 60%;
+        gap: 8px;
+      }
+      .hero-video-cta-btn {
+        padding: 8px 14px;
+        font-size: 0.74rem;
+        gap: 6px;
+      }
+      .hero-video-pill-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.72rem;
+      }
+    }
+
     /* ==========================================================================
        ABOUT SECTION : CRISP BENTO ARCHITECTURE
        ========================================================================== */
@@ -1513,7 +1633,7 @@
       overflow: hidden;
       background: #111318;
       color: #FFFFFF;
-      border: 1px solid rgba(25, 28, 31, 0.08);
+      border: none;
       cursor: pointer;
       position: relative;
       transition: transform 0.3s var(--ease-calm), box-shadow 0.3s ease;
@@ -2364,7 +2484,19 @@
             <div class="hero-showcase-frame">
               <video id="hero-showcase-video" class="hero-showcase-video"
                      muted loop playsinline preload="none"
-                     aria-label="I test. I code. I shoot. I edit. Tech &times; Creative."></video>
+                     aria-label="I code. I test. I automate. 180+ shoots. Film, photo &amp; AI. Two worlds. One standard. Where do you want to start?"></video>
+              <div id="hero-video-cta-overlay" class="hero-video-cta-overlay" aria-hidden="true">
+                <button type="button" id="hero-vid-btn-tech" class="hero-video-cta-btn hero-video-cta-btn--tech" tabindex="-1">
+                  <span class="cta-dot cta-dot--tech" aria-hidden="true"></span>
+                  <span class="cta-label">Tech Work</span>
+                  <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </button>
+                <button type="button" id="hero-vid-btn-creative" class="hero-video-cta-btn hero-video-cta-btn--creative" tabindex="-1">
+                  <span class="cta-dot cta-dot--creative" aria-hidden="true"></span>
+                  <span class="cta-label">Creative Work</span>
+                  <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </button>
+              </div>
               <button type="button" id="hero-video-toggle-btn" class="hero-video-pill-btn" aria-label="Play">
                 <span id="hero-video-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -2667,9 +2799,11 @@
           techCta: 'Explore Tech Work',
           creativeCta: 'View Creative Portfolio',
           scrollCue: 'Scroll',
-          videoMessage: 'I test. I code. I shoot. I edit. Tech × Creative.',
+          videoMessage: 'I code. I test. I automate. 180+ shoots. Film, photo & AI. Two worlds. One standard. Where do you want to start?',
           videoPlay: 'Play',
           videoPause: 'Pause',
+          videoCtaTech: 'Tech Work',
+          videoCtaCreative: 'Creative Work',
         },
         about: {
           sectionTitle: 'About Me',
@@ -2847,9 +2981,11 @@
           techCta: 'Voir le travail tech',
           creativeCta: 'Voir le portfolio cr\u00e9atif',
           scrollCue: 'D\u00e9filer',
-          videoMessage: 'Je teste. Je code. Je filme. Je monte. Tech \u00d7 Cr\u00e9atif.',
+          videoMessage: "Je code. Je teste. J'automatise. 180+ projets. Film, photo & IA. Deux mondes. Une exigence. Par o\u00f9 voulez-vous commencer ?",
           videoPlay: 'Lecture',
           videoPause: 'Pause',
+          videoCtaTech: 'Travaux Tech',
+          videoCtaCreative: 'Travaux Cr\u00e9atifs',
         },
         about: {
           sectionTitle: '\u00c0 Propos',
@@ -3082,10 +3218,48 @@
 
     // ─── HERO VIDEO SHOWCASE CONFIG & CONTROLLER ─────────────────────────────
     const HERO_VIDEO_AVAILABLE_LANGS = ['en', 'fr'];
+    const HERO_BEAT4_START = 9.05;
+    const HERO_BEAT4_END = 11.78;
     let heroVideoLoadedLang = null;
     let heroUserPaused = false;
+    let heroHoverPaused = false;
     let heroLazyObserver = null;
     let heroPlaybackObserver = null;
+
+    function updateHeroVideoCtaOverlay(video) {
+      const overlay = document.getElementById('hero-video-cta-overlay');
+      if (!overlay || !video) return;
+      const t = video.currentTime || 0;
+      const shouldShow = Boolean(video.src) && t >= HERO_BEAT4_START && t <= HERO_BEAT4_END;
+      const isCurrentlyShown = overlay.classList.contains('is-active');
+      if (shouldShow === isCurrentlyShown) return;
+
+      overlay.classList.toggle('is-active', shouldShow);
+      overlay.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+      overlay.querySelectorAll('button').forEach(function(b) {
+        b.setAttribute('tabindex', shouldShow ? '0' : '-1');
+      });
+    }
+
+    function navigateFromHeroVideoCta(mode) {
+      const video = document.getElementById('hero-showcase-video');
+      heroHoverPaused = false;
+      if (currentView !== mode) {
+        setView(mode);
+      } else {
+        applyPortfolioTabUI(mode);
+      }
+      if (video && !video.paused) {
+        video.pause();
+        updateHeroBtnUI(false);
+      }
+      const target = document.getElementById('portfolio');
+      if (target) {
+        requestAnimationFrame(function() {
+          smoothScrollToTarget(target);
+        });
+      }
+    }
 
     function getHeroBtnLabels(lang) {
       const c = CONTENT[lang] || CONTENT.en;
@@ -3119,17 +3293,19 @@
       const video = document.getElementById('hero-showcase-video');
       if (!video) return;
 
-      const posterUrl = 'assets/hero/hero-poster-' + lang + '.jpg';
-      const videoUrl = 'assets/hero/hero-' + lang + '.mp4';
+      const posterUrl = 'assets/hero/hero-poster-' + lang + '.jpg?v=3';
+      const videoUrl = 'assets/hero/hero-' + lang + '.mp4?v=3';
       const wasPlaying = !video.paused;
 
       video.classList.add('is-fading');
+      updateHeroVideoCtaOverlay({ currentTime: 0, src: '' });
 
       setTimeout(function() {
         video.poster = posterUrl;
         video.src = videoUrl;
         video.dataset.loadedLang = lang;
         heroVideoLoadedLang = lang;
+        heroHoverPaused = false;
         video.load();
 
         const onReady = function() {
@@ -3144,6 +3320,7 @@
           } else {
             updateHeroBtnUI(!video.paused);
           }
+          updateHeroVideoCtaOverlay(video);
           video.removeEventListener('loadeddata', onReady);
           video.removeEventListener('canplay', onReady);
         };
@@ -3164,8 +3341,8 @@
       if (!HERO_VIDEO_AVAILABLE_LANGS.includes(lang)) return;
       if (heroVideoLoadedLang === lang && video.src) return;
 
-      const posterUrl = 'assets/hero/hero-poster-' + lang + '.jpg';
-      const videoUrl = 'assets/hero/hero-' + lang + '.mp4';
+      const posterUrl = 'assets/hero/hero-poster-' + lang + '.jpg?v=3';
+      const videoUrl = 'assets/hero/hero-' + lang + '.mp4?v=3';
       video.poster = posterUrl;
       video.src = videoUrl;
       video.dataset.loadedLang = lang;
@@ -3177,7 +3354,60 @@
       const section = document.getElementById('hero-showcase');
       const video = document.getElementById('hero-showcase-video');
       const btn = document.getElementById('hero-video-toggle-btn');
+      const ctaOverlay = document.getElementById('hero-video-cta-overlay');
+      const ctaTechBtn = document.getElementById('hero-vid-btn-tech');
+      const ctaCreativeBtn = document.getElementById('hero-vid-btn-creative');
       if (!section || !video) return;
+
+      // Sync interactive Beat 4 overlay pills to video playback time
+      if (!video._hasCtaSync) {
+        video._hasCtaSync = true;
+        const onTimeSync = function() { updateHeroVideoCtaOverlay(video); };
+        video.addEventListener('timeupdate', onTimeSync);
+        video.addEventListener('seeked', onTimeSync);
+        video.addEventListener('play', onTimeSync);
+      }
+
+      // Hold Beat 4 frame while user hovers or focuses the interactive buttons
+      if (ctaOverlay && !ctaOverlay._hasHoverHold) {
+        ctaOverlay._hasHoverHold = true;
+        const holdForInteraction = function() {
+          if (!ctaOverlay.classList.contains('is-active')) return;
+          if (!video.paused) {
+            heroHoverPaused = true;
+            video.pause();
+          }
+        };
+        const releaseFromInteraction = function() {
+          if (!heroHoverPaused) return;
+          heroHoverPaused = false;
+          if (!heroUserPaused && video.paused) {
+            video.play().then(function() {
+              updateHeroBtnUI(true);
+            }).catch(function() {});
+          }
+        };
+        ctaOverlay.addEventListener('mouseenter', holdForInteraction);
+        ctaOverlay.addEventListener('mouseleave', releaseFromInteraction);
+        ctaOverlay.addEventListener('focusin', holdForInteraction);
+        ctaOverlay.addEventListener('focusout', function(e) {
+          if (!ctaOverlay.contains(e.relatedTarget)) releaseFromInteraction();
+        });
+      }
+
+      // Interactive Beat 4 button clicks: switch view + open matching portfolio tab + scroll down
+      if (ctaTechBtn && !ctaTechBtn._hasClick) {
+        ctaTechBtn._hasClick = true;
+        ctaTechBtn.addEventListener('click', function() {
+          navigateFromHeroVideoCta('tech');
+        });
+      }
+      if (ctaCreativeBtn && !ctaCreativeBtn._hasClick) {
+        ctaCreativeBtn._hasClick = true;
+        ctaCreativeBtn.addEventListener('click', function() {
+          navigateFromHeroVideoCta('creative');
+        });
+      }
 
       // Toggle button click listener
       if (btn && !btn._hasClick) {
@@ -3185,6 +3415,7 @@
         btn.addEventListener('click', function() {
           if (video.paused) {
             heroUserPaused = false;
+            heroHoverPaused = false;
             if (!video.src) loadHeroVideoForLang(currentLang);
             video.play().then(function() {
               updateHeroBtnUI(true);
@@ -3193,6 +3424,7 @@
             });
           } else {
             heroUserPaused = true;
+            heroHoverPaused = false;
             video.pause();
             updateHeroBtnUI(false);
           }
@@ -3220,7 +3452,9 @@
               // At least 50% in view
               if (!isReducedMotion && !heroUserPaused) {
                 if (!video.src) loadHeroVideoForLang(currentLang);
+                heroHoverPaused = false;
                 video.currentTime = 0;
+                updateHeroVideoCtaOverlay(video);
                 video.play().then(function() {
                   updateHeroBtnUI(true);
                 }).catch(function() {
@@ -3235,6 +3469,7 @@
                 video.pause();
               }
               heroUserPaused = false;
+              heroHoverPaused = false;
               updateHeroBtnUI(false);
             }
           });
@@ -3261,6 +3496,7 @@
         video.removeAttribute('poster');
         delete video.dataset.loadedLang;
         heroVideoLoadedLang = null;
+        updateHeroVideoCtaOverlay({ currentTime: 0, src: '' });
         if (scrollCue) scrollCue.setAttribute('href', '#about');
         return;
       }
@@ -3269,11 +3505,15 @@
       section.style.display = '';
       if (scrollCue) scrollCue.setAttribute('href', '#hero-showcase');
 
-      // Update accessibility aria-label with translated message
+      // Update accessibility aria-label and Beat 4 interactive button labels
       const c = CONTENT[lang] || CONTENT.en;
       if (c.hero && c.hero.videoMessage) {
         video.setAttribute('aria-label', c.hero.videoMessage);
       }
+      const techLabel = document.querySelector('#hero-vid-btn-tech .cta-label');
+      const creativeLabel = document.querySelector('#hero-vid-btn-creative .cta-label');
+      if (techLabel && c.hero && c.hero.videoCtaTech) techLabel.textContent = c.hero.videoCtaTech;
+      if (creativeLabel && c.hero && c.hero.videoCtaCreative) creativeLabel.textContent = c.hero.videoCtaCreative;
 
       // If already lazy loaded previously, crossfade to the new language file
       if (heroVideoLoadedLang !== null && heroVideoLoadedLang !== lang) {
