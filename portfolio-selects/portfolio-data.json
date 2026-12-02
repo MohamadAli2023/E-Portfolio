@@ -2,41 +2,19 @@
   "videos": [
     {
       "id": "paid_ad_jewellery_reel",
-      "title": "Jewellery Brand \u2014 Instagram Ad Reel",
+      "title": "Luxury Jewellery Instagram Ad Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/paid_ad_jewellery_reel.mp4",
       "thumbnail": "portfolio-selects/thumbnails/paid_ad_jewellery_reel.jpg",
       "categories": [
-        "Paid Ads",
         "Social Media Shorts"
       ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
-    },
-    {
-      "id": "paid_ad_fashion_commercial",
-      "title": "Fashion Brand \u2014 Short-Form Ad",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/paid_ad_fashion_commercial.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/paid_ad_fashion_commercial.jpg",
-      "categories": [
-        "Paid Ads",
-        "Social Media Shorts"
-      ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
+      "insights": null,
+      "title_fr": "Reel Publicitaire Instagram Joaillerie de Luxe"
     },
     {
       "id": "paid_ad_steel_brand",
-      "title": "Industrial Brand \u2014 Product Commercial",
+      "title": "Industrial Product Commercial",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/paid_ad_steel_brand.mp4",
       "thumbnail": "portfolio-selects/thumbnails/paid_ad_steel_brand.jpg",
@@ -49,11 +27,12 @@
         "context": "",
         "stats": [],
         "screenshot": ""
-      }
+      },
+      "title_fr": "Film Publicitaire Produit Industriel"
     },
     {
       "id": "paid_ad_accessories_brand",
-      "title": "Accessories Brand \u2014 Reels Ad",
+      "title": "Accessories Brand Reels Ad",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/paid_ad_accessories_brand.mp4",
       "thumbnail": "portfolio-selects/thumbnails/paid_ad_accessories_brand.jpg",
@@ -66,180 +45,108 @@
         "context": "",
         "stats": [],
         "screenshot": ""
-      }
+      },
+      "title_fr": "Publicité Reels Marque d'Accessoires"
     },
     {
       "id": "social_artisan_crafts",
-      "title": "Artisan Brand \u2014 Social Reel",
+      "title": "Artisan Brand Social Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/social_artisan_crafts.mp4",
       "thumbnail": "portfolio-selects/thumbnails/social_artisan_crafts.jpg",
       "categories": [
         "Social Media Shorts"
       ],
-      "insights": null
-    },
-    {
-      "id": "social_skincare_collage",
-      "title": "Skincare Brand \u2014 Product Showcase Reel",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/social_skincare_collage.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/social_skincare_collage.jpg",
-      "categories": [
-        "Social Media Shorts",
-        "Paid Ads"
-      ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
-    },
-    {
-      "id": "social_logo_animation",
-      "title": "Brand Identity \u2014 Animated Logo Reel",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/social_logo_animation.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/social_logo_animation.jpg",
-      "categories": [
-        "Social Media Shorts",
-        "Websites & Mobile Apps"
-      ],
-      "insights": null
-    },
-    {
-      "id": "social_vr_experience",
-      "title": "Tech & VR Product \u2014 Social Showcase",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/social_vr_experience.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/social_vr_experience.jpg",
-      "categories": [
-        "Social Media Shorts"
-      ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Reel Réseaux Sociaux Marque Artisanale"
     },
     {
       "id": "social_multilingual_brand",
-      "title": "SaaS / Tech Platform \u2014 Bilingual Campaign Reel",
+      "title": "Tech Platform Bilingual Campaign Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/social_multilingual_brand.mp4",
       "thumbnail": "portfolio-selects/thumbnails/social_multilingual_brand.jpg",
       "categories": [
-        "Social Media Shorts",
-        "Paid Ads"
+        "Social Media Shorts"
       ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
-    },
-    {
-      "id": "web_app_onboarding",
-      "title": "AI App \u2014 App Store Onboarding Video",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/web_app_onboarding.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/web_app_onboarding.jpg",
-      "categories": [
-        "Websites & Mobile Apps",
-        "AI Videos"
-      ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Reel Campagne Bilingue Plateforme Tech"
     },
     {
       "id": "web_hero_luxury_timepiece",
-      "title": "Luxury E-Commerce \u2014 Website Hero Video",
+      "title": "Luxury E-Commerce Website Hero Video",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/web_hero_luxury_timepiece.mp4",
       "thumbnail": "portfolio-selects/thumbnails/web_hero_luxury_timepiece.jpg",
       "categories": [
         "Websites & Mobile Apps"
       ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Vidéo Bannière Site Web E-Commerce de Luxe"
     },
     {
       "id": "web_hero_luxury_2",
-      "title": "Luxury E-Commerce \u2014 Website Header Loop",
+      "title": "Luxury E-Commerce Website Header Loop",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/web_hero_luxury_2.mp4",
       "thumbnail": "portfolio-selects/thumbnails/web_hero_luxury_2.jpg",
       "categories": [
         "Websites & Mobile Apps"
       ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Boucle En-Tête Site Web E-Commerce de Luxe"
     },
     {
       "id": "corp_saas_platform_en",
-      "title": "Healthcare SaaS \u2014 Corporate Platform Demo",
+      "title": "Healthcare SaaS Corporate Platform Demo",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/corp_saas_platform_en.mp4",
       "thumbnail": "portfolio-selects/thumbnails/corp_saas_platform_en.jpg",
       "categories": [
         "Corporate Promos"
       ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Démo Corporate Plateforme SaaS Santé"
     },
     {
       "id": "corp_tech_company_reel",
-      "title": "Tech Company \u2014 Brand Promo Reel",
+      "title": "Tech Company Brand Promo Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/corp_tech_company_reel.mp4",
       "thumbnail": "portfolio-selects/thumbnails/corp_tech_company_reel.jpg",
       "categories": [
         "Corporate Promos"
       ],
-      "insights": null
-    },
-    {
-      "id": "corp_ai_platform",
-      "title": "AI Marketing Platform \u2014 Corporate Explainer",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/corp_ai_platform.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/corp_ai_platform.jpg",
-      "categories": [
-        "Corporate Promos",
-        "AI Videos"
-      ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Reel Promo de Marque Entreprise Tech"
     },
     {
       "id": "corp_journey_brand",
-      "title": "FinTech Platform \u2014 Brand Launch Video",
+      "title": "Logistics SaaS Corporate Brand Launch",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/corp_journey_brand.mp4",
       "thumbnail": "portfolio-selects/thumbnails/corp_journey_brand.jpg",
       "categories": [
         "Corporate Promos"
       ],
-      "insights": null
-    },
-    {
-      "id": "corp_realestate_showcase",
-      "title": "Real Estate Platform \u2014 Property Showcase Reel",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/corp_realestate_showcase.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/corp_realestate_showcase.jpg",
-      "categories": [
-        "Corporate Promos"
-      ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Lancement de Marque Corporate SaaS Logistique"
     },
     {
       "id": "event_restaurant_grand_opening",
-      "title": "Restaurant Venue \u2014 Grand Opening Aftermovie",
+      "title": "Restaurant Grand Opening Aftermovie",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/event_restaurant_grand_opening.mp4",
       "thumbnail": "portfolio-selects/thumbnails/event_restaurant_grand_opening.jpg",
       "categories": [
         "Events"
       ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Aftermovie Inauguration Restaurant"
     },
     {
       "id": "event_restaurant_atmosphere",
-      "title": "Restaurant Venue \u2014 Atmosphere & Dining Reel",
+      "title": "Restaurant Atmosphere & Dining Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/event_restaurant_atmosphere.mp4",
       "thumbnail": "portfolio-selects/thumbnails/event_restaurant_atmosphere.jpg",
@@ -247,23 +154,12 @@
         "Events",
         "Food Videography"
       ],
-      "insights": null
-    },
-    {
-      "id": "food_crepes_closeup",
-      "title": "Food Close-Up \u2014 Artisan Cr\u00eape Preparation",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/food_crepes_closeup.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/food_crepes_closeup.jpg",
-      "categories": [
-        "Food Videography",
-        "Social Media Shorts"
-      ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Reel Ambiance & Gastronomie Restaurant"
     },
     {
       "id": "food_meat_grill",
-      "title": "Food Close-Up \u2014 Grilled Meat Plating",
+      "title": "Grilled Meat Plating Close-Up",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/food_meat_grill.mp4",
       "thumbnail": "portfolio-selects/thumbnails/food_meat_grill.jpg",
@@ -271,28 +167,24 @@
         "Food Videography",
         "Social Media Shorts"
       ],
-      "insights": null
+      "insights": null,
+      "title_fr": "Gros Plan Dressage Viande Grillée"
     },
     {
       "id": "food_fast_food_reel",
-      "title": "Fast-Casual Restaurant \u2014 Brand Reel",
+      "title": "Fast-Casual Restaurant Brand Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/food_fast_food_reel.mp4",
       "thumbnail": "portfolio-selects/thumbnails/food_fast_food_reel.jpg",
       "categories": [
-        "Food Videography",
-        "Paid Ads"
+        "Food Videography"
       ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
+      "insights": null,
+      "title_fr": "Reel de Marque Restauration Rapide"
     },
     {
       "id": "ai_luxury_watch_ad",
-      "title": "Luxury Timepiece \u2014 AI-Generated Ad (Full Version)",
+      "title": "Luxury Timepiece AI Commercial (Full Version)",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/ai_luxury_watch_ad.mp4",
       "thumbnail": "portfolio-selects/thumbnails/ai_luxury_watch_ad.jpg",
@@ -305,50 +197,153 @@
         "context": "",
         "stats": [],
         "screenshot": ""
-      }
+      },
+      "title_fr": "Publicité IA Horlogerie de Luxe (Version Complète)"
     },
     {
       "id": "ai_beauty_reel",
-      "title": "Beauty Brand \u2014 AI-Enhanced Campaign Reel",
+      "title": "Beauty Brand AI Campaign Reel",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/ai_beauty_reel.mp4",
       "thumbnail": "portfolio-selects/thumbnails/ai_beauty_reel.jpg",
       "categories": [
-        "AI Videos",
-        "Paid Ads"
+        "AI Videos"
       ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
-    },
-    {
-      "id": "ai_mobile_operator_ad",
-      "title": "Telecom Operator \u2014 AI Video Ad (World Cup Edition)",
-      "mediaType": "video",
-      "mediaSrc": "portfolio-selects/videos/ai_mobile_operator_ad.mp4",
-      "thumbnail": "portfolio-selects/thumbnails/ai_mobile_operator_ad.jpg",
-      "categories": [
-        "AI Videos",
-        "Paid Ads"
-      ],
-      "insights": {
-        "platform": "",
-        "context": "",
-        "stats": [],
-        "screenshot": ""
-      }
+      "insights": null,
+      "title_fr": "Reel Campagne IA Marque de Beauté"
     },
     {
       "id": "ai_luxury_watch_ksa",
-      "title": "Luxury Brand \u2014 AI KSA Market Campaign",
+      "title": "Luxury Brand AI KSA Market Campaign",
       "mediaType": "video",
       "mediaSrc": "portfolio-selects/videos/ai_luxury_watch_ksa.mp4",
       "thumbnail": "portfolio-selects/thumbnails/ai_luxury_watch_ksa.jpg",
       "categories": [
         "AI Videos",
+        "Paid Ads"
+      ],
+      "insights": {
+        "platform": "",
+        "context": "",
+        "stats": [],
+        "screenshot": ""
+      },
+      "title_fr": "Campagne IA Marché KSA Marque de Luxe"
+    },
+    {
+      "id": "event_cinematic_aftermovie",
+      "title": "Cinematic Event Aftermovie",
+      "title_fr": "Aftermovie Événementiel Cinématique",
+      "mediaType": "video",
+      "mediaSrc": "assets/img/portfolio/Zeus Reel 1.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/event_cinematic_aftermovie.jpg",
+      "categories": [
+        "Events"
+      ],
+      "insights": null
+    },
+    {
+      "id": "ai_luxury_watch_world_cup",
+      "title": "Luxury Timepiece AI Commercial (World Cup Edition)",
+      "title_fr": "Publicité IA Horlogerie de Luxe (Édition Coupe du Monde)",
+      "mediaType": "video",
+      "orientation": "portrait",
+      "mediaSrc": "portfolio-selects/videos/ai_luxury_watch_world_cup.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/ai_luxury_watch_world_cup.jpg",
+      "categories": [
+        "AI Videos"
+      ],
+      "insights": null
+    },
+    {
+      "id": "ai_automotive_ksa_campaign",
+      "title": "Automotive SUV AI Campaign (KSA)",
+      "title_fr": "Campagne IA SUV Automobile (KSA)",
+      "mediaType": "video",
+      "orientation": "landscape",
+      "mediaSrc": "portfolio-selects/videos/ai_automotive_ksa_campaign.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/ai_automotive_ksa_campaign.jpg",
+      "categories": [
+        "AI Videos"
+      ],
+      "insights": null
+    },
+    {
+      "id": "ai_lebanon_brand_reel",
+      "title": "Luxury Furniture AI Reel (Lebanon)",
+      "title_fr": "Reel IA Mobilier de Luxe (Liban)",
+      "mediaType": "video",
+      "orientation": "portrait",
+      "mediaSrc": "portfolio-selects/videos/ai_lebanon_brand_reel.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/ai_lebanon_brand_reel.jpg",
+      "categories": [
+        "AI Videos"
+      ],
+      "insights": null
+    },
+    {
+      "id": "paid_ad_telecom_uk_january",
+      "title": "Telecom Paid Ad Campaign (UK)",
+      "title_fr": "Campagne Publicitaire Télécom (UK)",
+      "mediaType": "video",
+      "orientation": "portrait",
+      "mediaSrc": "portfolio-selects/videos/paid_ad_telecom_uk_january.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/paid_ad_telecom_uk_january.jpg",
+      "categories": [
+        "Paid Ads"
+      ],
+      "insights": {
+        "platform": "",
+        "context": "",
+        "stats": [],
+        "screenshot": ""
+      }
+    },
+    {
+      "id": "paid_ad_telecom_uk_spanish",
+      "title": "Telecom Spanish Audience Ad (Latin America)",
+      "title_fr": "Publicité Télécom Audience Hispanophone (Amérique Latine)",
+      "mediaType": "video",
+      "orientation": "portrait",
+      "mediaSrc": "portfolio-selects/videos/paid_ad_telecom_uk_spanish.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/paid_ad_telecom_uk_spanish.jpg",
+      "categories": [
+        "Paid Ads"
+      ],
+      "insights": {
+        "platform": "",
+        "context": "",
+        "stats": [],
+        "screenshot": ""
+      }
+    },
+    {
+      "id": "paid_ad_telecom_uk_saudi_traveler",
+      "title": "Telecom Traveler Roaming Ad (KSA)",
+      "title_fr": "Publicité Télécom Voyageurs (KSA)",
+      "mediaType": "video",
+      "orientation": "portrait",
+      "mediaSrc": "portfolio-selects/videos/paid_ad_telecom_uk_saudi_traveler.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/paid_ad_telecom_uk_saudi_traveler.jpg",
+      "categories": [
+        "Paid Ads"
+      ],
+      "insights": {
+        "platform": "",
+        "context": "",
+        "stats": [],
+        "screenshot": ""
+      }
+    },
+    {
+      "id": "paid_ad_telecom_global_promo",
+      "title": "Telecom Digital Paid Ad Reel",
+      "title_fr": "Reel Publicitaire Télécom Digital",
+      "mediaType": "video",
+      "orientation": "portrait",
+      "mediaSrc": "portfolio-selects/videos/paid_ad_telecom_global_promo.mp4",
+      "thumbnail": "portfolio-selects/thumbnails/paid_ad_telecom_global_promo.jpg",
+      "categories": [
         "Paid Ads"
       ],
       "insights": {
