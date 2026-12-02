@@ -368,12 +368,12 @@
     #mobile-header.nav-dark .pill-btn { color: rgba(255, 255, 255, 0.68); }
     #mobile-header.nav-dark .pill-btn.active { background: #FFFFFF; color: #191C1F; }
 
-    /* Mobile Drawer (Opens cleanly below 104px mobile header) */
+    /* Mobile Drawer (Opens cleanly below mobile header) */
     #sidebar-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      top: 104px;
+      top: 117px;
       background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
@@ -384,7 +384,7 @@
     #sidebar {
       display: none;
       position: fixed;
-      top: 104px; left: 0; bottom: 0;
+      top: 117px; left: 0; bottom: 0;
       width: min(82vw, 310px);
       background: #FFFFFF;
       color: var(--ink-dark);
@@ -462,7 +462,7 @@
       padding-top: var(--nav-height);
     }
     @media (max-width: 1024px) {
-      #main { padding-top: 104px; }
+      #main { padding-top: 117px; }
     }
 
     .section {
@@ -767,7 +767,7 @@
     /* Interactive Beat 4 CTA Overlay (synced to video Beat 4: 9.05s - 11.75s) */
     .hero-video-cta-overlay {
       position: absolute;
-      top: 61%;
+      top: 63%;
       left: 50%;
       transform: translate(-50%, 14px);
       display: flex;
@@ -868,19 +868,19 @@
     }
     @media (max-width: 640px) {
       .hero-video-cta-overlay {
-        top: 60%;
+        top: 66%;
         gap: 8px;
       }
       .hero-video-cta-btn {
-        padding: 8px 14px;
-        font-size: 0.74rem;
+        padding: 7px 13px;
+        font-size: 0.72rem;
         gap: 6px;
       }
       .hero-video-pill-btn {
-        bottom: 10px;
-        right: 10px;
-        padding: 6px 12px;
-        font-size: 0.72rem;
+        bottom: 8px;
+        right: 8px;
+        padding: 5px 11px;
+        font-size: 0.7rem;
       }
     }
 
@@ -942,6 +942,10 @@
       color: var(--ink-muted);
       font-weight: 500;
       font-size: 0.86rem;
+    }
+    @media (max-width: 480px) {
+      .info-list { padding: 20px 18px; }
+      .info-list li { flex-wrap: wrap; gap: 4px 12px; }
     }
     .lang-list {
       display: grid;
@@ -1103,6 +1107,18 @@
       color: var(--ink-dark);
       letter-spacing: -0.01em;
     }
+    @media (max-width: 640px) {
+      .skill-card {
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 20px 14px;
+      }
+      .skill-card-icon {
+        margin: 0 auto;
+      }
+    }
 
     /* ==========================================================================
        RESUME SECTION : TRUE BLACK MILESTONE TIMELINE CHAPTER
@@ -1126,14 +1142,14 @@
     }
     .milestone-spine-bg {
       position: absolute;
-      left: 50%; top: 0; bottom: 0;
+      left: 50%; top: 34px; bottom: 28px;
       width: 1px;
       transform: translateX(-50%);
       background: rgba(255, 255, 255, 0.12);
     }
     .milestone-spine-active {
       position: absolute;
-      left: 50%; top: 0; bottom: 0;
+      left: 50%; top: 34px; bottom: 28px;
       width: 2px;
       transform: translateX(-50%) scaleY(0);
       transform-origin: top center;
@@ -1966,7 +1982,34 @@
       border-color: rgba(25, 28, 31, 0.14);
       box-shadow: 0 20px 44px rgba(25, 28, 31, 0.07);
     }
-    @media (max-width: 640px) { .service-card { padding: 28px 22px; min-height: 230px; border-radius: 22px; } }
+    @media (max-width: 640px) {
+      .service-card {
+        padding: 28px 22px;
+        min-height: 230px;
+        border-radius: 22px;
+        align-items: center;
+        text-align: center;
+      }
+      .service-card-top {
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 18px;
+        position: static;
+      }
+      .service-icon {
+        margin: 0 auto;
+      }
+      .service-card-idx {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+      }
+      .service-card-body,
+      .service-card-footer {
+        width: 100%;
+        text-align: center;
+      }
+    }
     .service-card-top {
       display: flex;
       align-items: center;
@@ -3715,8 +3758,10 @@
             smoothScrollToTarget(t);
             const sb = document.getElementById('sidebar');
             const ov = document.getElementById('sidebar-overlay');
+            const hb = document.getElementById('hamburger');
             if (sb) sb.classList.remove('open');
             if (ov) ov.classList.remove('open');
+            if (hb) { hb.innerHTML = '&#9776;'; hb.setAttribute('aria-expanded', 'false'); }
           }
         });
       });
@@ -3971,21 +4016,27 @@
     function setupMobileMenu() {
       const sidebar = document.getElementById('sidebar');
       const overlay = document.getElementById('sidebar-overlay');
+      const h = document.getElementById('hamburger');
       function openSidebar() {
+        syncMobileDrawerOffset();
         sidebar.classList.add('open');
         if (overlay) overlay.classList.add('open');
+        if (h) { h.innerHTML = '&#10005;'; h.setAttribute('aria-expanded', 'true'); }
       }
       function closeSidebar() {
         sidebar.classList.remove('open');
         if (overlay) overlay.classList.remove('open');
+        if (h) { h.innerHTML = '&#9776;'; h.setAttribute('aria-expanded', 'false'); }
       }
-      const h = document.getElementById('hamburger');
-      if (h) h.addEventListener('click', function() {
-        if (sidebar.classList.contains('open')) { closeSidebar(); } else { openSidebar(); }
-      });
+      if (h) {
+        h.setAttribute('aria-expanded', 'false');
+        h.addEventListener('click', function() {
+          if (sidebar.classList.contains('open')) { closeSidebar(); } else { openSidebar(); }
+        });
+      }
       if (overlay) overlay.addEventListener('click', closeSidebar);
       // Close sidebar on nav link click (mobile UX)
-      document.querySelectorAll('#nav-menu a').forEach(function(a) {
+      document.querySelectorAll('#nav-menu a, #drawer-nav-menu a').forEach(function(a) {
         a.addEventListener('click', closeSidebar);
       });
     }
@@ -4130,6 +4181,10 @@
         syncMobileDrawerOffset();
         updateNavBarTheme();
       }, { passive: true });
+      window.addEventListener('load', syncMobileDrawerOffset);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncMobileDrawerOffset);
+      }
       updateNavBarTheme();
     }
     function triggerSkillAnimation() { document.querySelectorAll('.skill-bar-fill').forEach(b => { b.style.width = b.dataset.level; }); }
