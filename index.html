@@ -1645,22 +1645,41 @@
     .filmstrip:active { cursor: grabbing; }
     .film-card {
       flex: 0 0 300px;
+      display: flex;
+      flex-direction: column;
       border-radius: 20px;
       overflow: hidden;
-      background: #111318;
+      --fc-c1: 30, 36, 48;
+      --fc-c2: 20, 26, 38;
+      --fc-c3: 24, 30, 42;
+      --fc-base: 14, 16, 22;
+      background: rgb(var(--fc-base));
       color: #FFFFFF;
       border: none;
       cursor: pointer;
       position: relative;
-      transition: transform 0.3s var(--ease-calm), box-shadow 0.3s ease;
+      transition: transform 0.3s var(--ease-calm), box-shadow 0.45s ease;
     }
-    .film-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(25, 28, 31, 0.14); }
+    .film-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(var(--fc-c1), 0.34), 0 10px 24px rgba(15, 18, 24, 0.18);
+    }
     .film-thumb-placeholder {
       position: relative;
       width: 100%;
       aspect-ratio: 16/9;
-      background: #000000;
+      background: rgb(var(--fc-base));
       overflow: hidden;
+      flex-shrink: 0;
+    }
+    .film-thumb-placeholder::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(var(--fc-base), 0) 0%, rgba(var(--fc-base), 0.72) 68%, rgb(var(--fc-base)) 100%);
+      pointer-events: none;
+      z-index: 1;
     }
     .film-preview-video {
       width: 100%;
@@ -1671,7 +1690,7 @@
     }
     .film-play-btn {
       position: absolute;
-      bottom: 10px; right: 10px;
+      bottom: 12px; right: 12px;
       width: 34px; height: 34px;
       background: rgba(255, 255, 255, 0.92);
       color: #191C1F;
@@ -1685,13 +1704,50 @@
     }
     .film-play-btn svg { width: 14px; height: 14px; }
     .film-card:hover .film-play-btn { transform: scale(1.08); background: #FFFFFF; }
-    .film-info { padding: 18px 20px; }
+    @keyframes filmAmbientDrift {
+      0%   { transform: translate3d(-6%, -4%, 0) scale(1.06); }
+      50%  { transform: translate3d(5%, 4%, 0) scale(1.12); }
+      100% { transform: translate3d(-3%, 5%, 0) scale(1.05); }
+    }
+    .film-info {
+      position: relative;
+      flex: 1;
+      padding: 16px 20px 20px;
+      overflow: hidden;
+      background: rgb(var(--fc-base));
+    }
+    .film-info::before {
+      content: '';
+      position: absolute;
+      inset: -38%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(62% 72% at 24% 26%, rgba(var(--fc-c1), 0.95) 0%, transparent 70%),
+        radial-gradient(62% 72% at 80% 34%, rgba(var(--fc-c2), 0.90) 0%, transparent 70%),
+        radial-gradient(75% 65% at 50% 88%, rgba(var(--fc-c3), 0.76) 0%, transparent 74%);
+      animation: filmAmbientDrift 9s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .film-info::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgb(var(--fc-base)) 0%, rgba(var(--fc-base), 0.18) 18%, rgba(0, 0, 0, 0.24) 100%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .film-info::before { animation: none; }
+    }
+    .film-info > * { position: relative; z-index: 1; }
     .film-category {
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-color);
+      color: rgba(255, 255, 255, 0.84);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
       margin-bottom: 6px;
     }
     .film-title {
@@ -1699,16 +1755,20 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #FFFFFF;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
       margin-bottom: 10px;
     }
     .film-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .film-tag {
       font-size: 0.72rem;
       font-weight: 500;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.75);
-      padding: 3px 9px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     /* 26-Video Gallery (Pill Filter Bar + Crisp Media Cards) */
@@ -3934,6 +3994,7 @@
           '</div>';
         }).join('');
         startFeaturedLoops();
+        initFilmCardAmbientColors();
       }
       setupFilmstripDrag(); renderDCLabels(); loadVideoGallery();
       const dcv = document.getElementById('dc-video'); if (dcv && dcv.paused) dcv.play().catch(() => {});
@@ -3946,6 +4007,212 @@
         vid.loop = true;
         if (vid.paused) vid.play().catch(function() {});
       });
+    }
+
+    // ─── LIVE VIDEO-REACTIVE AMBIENT GRADIENTS FOR FEATURED FILM CARDS ───────
+    let filmAmbientObserver = null;
+    let filmAmbientRaf = null;
+    let filmAmbientItems = [];
+    let filmAmbientCanvas = null;
+    let filmAmbientCtx = null;
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [h, s, l];
+    }
+
+    function hslToRgb(h, s, l) {
+      if (s === 0) {
+        const v = Math.round(l * 255);
+        return [v, v, v];
+      }
+      function hue2rgb(p, q, t) {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      }
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      return [
+        Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+        Math.round(hue2rgb(p, q, h) * 255),
+        Math.round(hue2rgb(p, q, h - 1 / 3) * 255)
+      ];
+    }
+
+    function tuneCinemaColor(rgb, minL, maxL, satBoost) {
+      const hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+      const h = hsl[0];
+      const s = hsl[1] > 0.06 ? Math.min(0.84, Math.max(0.18, hsl[1] * satBoost)) : hsl[1] * 0.6;
+      const l = Math.min(maxL, Math.max(minL, hsl[2] * 0.42 + minL * 0.72));
+      return hslToRgb(h, s, l);
+    }
+
+    function sampleZoneColor(data, w, x0, x1, y0, y1) {
+      let rSum = 0, gSum = 0, bSum = 0, wSum = 0;
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const idx = (y * w + x) * 4;
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          const chroma = (max - min) / 255;
+          const lum = (max + min) / 510;
+          // Prioritize vivid, non-crushed scene colors over pure black/white corners
+          const weight = 0.25 + chroma * 3.2 + (lum > 0.08 && lum < 0.92 ? 0.55 : 0);
+          rSum += r * weight;
+          gSum += g * weight;
+          bSum += b * weight;
+          wSum += weight;
+        }
+      }
+      if (!wSum) return [24, 28, 38];
+      return [rSum / wSum, gSum / wSum, bSum / wSum];
+    }
+
+    function sampleFilmCardColors(item) {
+      const vid = item.video;
+      if (!vid || vid.readyState < 2 || !vid.videoWidth || !vid.videoHeight) return false;
+      if (!filmAmbientCanvas) {
+        filmAmbientCanvas = document.createElement('canvas');
+        filmAmbientCanvas.width = 9;
+        filmAmbientCanvas.height = 5;
+        filmAmbientCtx = filmAmbientCanvas.getContext('2d', { willReadFrequently: true });
+      }
+      if (!filmAmbientCtx) return false;
+      try {
+        filmAmbientCtx.drawImage(vid, 0, 0, 9, 5);
+        const data = filmAmbientCtx.getImageData(0, 0, 9, 5).data;
+        const leftRaw   = sampleZoneColor(data, 9, 0, 3, 2, 4);
+        const rightRaw  = sampleZoneColor(data, 9, 5, 8, 2, 4);
+        const centerRaw = sampleZoneColor(data, 9, 2, 6, 1, 4);
+        const baseRaw   = sampleZoneColor(data, 9, 0, 8, 2, 4);
+
+        item.target.c1   = tuneCinemaColor(leftRaw,   0.18, 0.34, 1.35);
+        item.target.c2   = tuneCinemaColor(rightRaw,  0.16, 0.31, 1.32);
+        item.target.c3   = tuneCinemaColor(centerRaw, 0.14, 0.27, 1.25);
+        item.target.base = tuneCinemaColor(baseRaw,   0.08, 0.15, 1.10);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function lerpRgb(curr, target, alpha) {
+      let changed = false;
+      for (let i = 0; i < 3; i++) {
+        const next = curr[i] + (target[i] - curr[i]) * alpha;
+        if (Math.abs(next - curr[i]) > 0.15) changed = true;
+        curr[i] = next;
+      }
+      return changed;
+    }
+
+    function applyFilmItemColors(item) {
+      const s = item.card.style;
+      const c = item.curr;
+      s.setProperty('--fc-c1', Math.round(c.c1[0]) + ', ' + Math.round(c.c1[1]) + ', ' + Math.round(c.c1[2]));
+      s.setProperty('--fc-c2', Math.round(c.c2[0]) + ', ' + Math.round(c.c2[1]) + ', ' + Math.round(c.c2[2]));
+      s.setProperty('--fc-c3', Math.round(c.c3[0]) + ', ' + Math.round(c.c3[1]) + ', ' + Math.round(c.c3[2]));
+      s.setProperty('--fc-base', Math.round(c.base[0]) + ', ' + Math.round(c.base[1]) + ', ' + Math.round(c.base[2]));
+    }
+
+    function initFilmCardAmbientColors() {
+      if (filmAmbientObserver) {
+        filmAmbientObserver.disconnect();
+        filmAmbientObserver = null;
+      }
+      if (filmAmbientRaf) {
+        cancelAnimationFrame(filmAmbientRaf);
+        filmAmbientRaf = null;
+      }
+      filmAmbientItems = [];
+
+      const cards = document.querySelectorAll('#creative-filmstrip .film-card');
+      if (!cards.length) return;
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cards.forEach(function(card) {
+        const video = card.querySelector('.film-preview-video');
+        if (!video) return;
+        const item = {
+          card: card,
+          video: video,
+          visible: false,
+          lastSample: 0,
+          seeded: false,
+          curr:   { c1: [30, 36, 48], c2: [20, 26, 38], c3: [24, 30, 42], base: [14, 16, 22] },
+          target: { c1: [30, 36, 48], c2: [20, 26, 38], c3: [24, 30, 42], base: [14, 16, 22] }
+        };
+        const seedOnce = function() {
+          if (sampleFilmCardColors(item)) {
+            if (!item.seeded) {
+              item.seeded = true;
+              item.curr.c1 = item.target.c1.slice();
+              item.curr.c2 = item.target.c2.slice();
+              item.curr.c3 = item.target.c3.slice();
+              item.curr.base = item.target.base.slice();
+              applyFilmItemColors(item);
+            }
+          }
+        };
+        video.addEventListener('loadeddata', seedOnce);
+        video.addEventListener('canplay', seedOnce);
+        if (video.readyState >= 2) seedOnce();
+        filmAmbientItems.push(item);
+      });
+
+      if (reduced) return;
+
+      if ('IntersectionObserver' in window) {
+        filmAmbientObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            const found = filmAmbientItems.find(function(it) { return it.card === entry.target; });
+            if (found) found.visible = entry.isIntersecting;
+          });
+        }, { rootMargin: '120px' });
+        filmAmbientItems.forEach(function(item) { filmAmbientObserver.observe(item.card); });
+      } else {
+        filmAmbientItems.forEach(function(item) { item.visible = true; });
+      }
+
+      let lastFrameTs = 0;
+      function tickAmbient(ts) {
+        filmAmbientRaf = requestAnimationFrame(tickAmbient);
+        if (ts - lastFrameTs < 33) return; // ~30fps smooth color interpolation
+        lastFrameTs = ts;
+
+        for (let i = 0; i < filmAmbientItems.length; i++) {
+          const item = filmAmbientItems[i];
+          if (!item.visible) continue;
+          if (!item.video.paused && (ts - item.lastSample >= 160 || !item.seeded)) {
+            item.lastSample = ts;
+            if (sampleFilmCardColors(item) && !item.seeded) {
+              item.seeded = true;
+            }
+          }
+          const c1Ch = lerpRgb(item.curr.c1, item.target.c1, 0.11);
+          const c2Ch = lerpRgb(item.curr.c2, item.target.c2, 0.11);
+          const c3Ch = lerpRgb(item.curr.c3, item.target.c3, 0.11);
+          const bCh  = lerpRgb(item.curr.base, item.target.base, 0.10);
+          if (c1Ch || c2Ch || c3Ch || bCh) {
+            applyFilmItemColors(item);
+          }
+        }
+      }
+      filmAmbientRaf = requestAnimationFrame(tickAmbient);
     }
 
     // ─── RENDER CERTIFICATIONS ───────────────────────────────────────────────
