@@ -1662,7 +1662,7 @@
     }
     .film-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(var(--fc-c1), 0.34), 0 10px 24px rgba(15, 18, 24, 0.18);
+      box-shadow: 0 16px 36px rgba(var(--fc-c1), 0.28);
     }
     .film-thumb-placeholder {
       position: relative;
@@ -1671,15 +1671,6 @@
       background: rgb(var(--fc-base));
       overflow: hidden;
       flex-shrink: 0;
-    }
-    .film-thumb-placeholder::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -1px;
-      height: 36px;
-      background: linear-gradient(to bottom, rgba(var(--fc-base), 0) 0%, rgba(var(--fc-base), 0.72) 68%, rgb(var(--fc-base)) 100%);
-      pointer-events: none;
-      z-index: 1;
     }
     .film-preview-video {
       width: 100%;
@@ -1712,7 +1703,7 @@
     .film-info {
       position: relative;
       flex: 1;
-      padding: 16px 20px 20px;
+      padding: 18px 20px 20px;
       overflow: hidden;
       background: rgb(var(--fc-base));
     }
@@ -1723,19 +1714,11 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(62% 72% at 24% 26%, rgba(var(--fc-c1), 0.95) 0%, transparent 70%),
-        radial-gradient(62% 72% at 80% 34%, rgba(var(--fc-c2), 0.90) 0%, transparent 70%),
-        radial-gradient(75% 65% at 50% 88%, rgba(var(--fc-c3), 0.76) 0%, transparent 74%);
+        radial-gradient(65% 78% at 22% 24%, rgba(var(--fc-c1), 0.95) 0%, transparent 72%),
+        radial-gradient(65% 78% at 80% 30%, rgba(var(--fc-c2), 0.92) 0%, transparent 72%),
+        radial-gradient(75% 68% at 50% 88%, rgba(var(--fc-c3), 0.80) 0%, transparent 75%);
       animation: filmAmbientDrift 9s ease-in-out infinite alternate;
       will-change: transform;
-    }
-    .film-info::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgb(var(--fc-base)) 0%, rgba(var(--fc-base), 0.18) 18%, rgba(0, 0, 0, 0.24) 100%);
     }
     @media (prefers-reduced-motion: reduce) {
       .film-info::before { animation: none; }
@@ -4100,10 +4083,10 @@
         const centerRaw = sampleZoneColor(data, 9, 2, 6, 1, 4);
         const baseRaw   = sampleZoneColor(data, 9, 0, 8, 2, 4);
 
-        item.target.c1   = tuneCinemaColor(leftRaw,   0.18, 0.34, 1.35);
-        item.target.c2   = tuneCinemaColor(rightRaw,  0.16, 0.31, 1.32);
-        item.target.c3   = tuneCinemaColor(centerRaw, 0.14, 0.27, 1.25);
-        item.target.base = tuneCinemaColor(baseRaw,   0.08, 0.15, 1.10);
+        item.target.c1   = tuneCinemaColor(leftRaw,   0.20, 0.36, 1.38);
+        item.target.c2   = tuneCinemaColor(rightRaw,  0.18, 0.33, 1.35);
+        item.target.c3   = tuneCinemaColor(centerRaw, 0.16, 0.29, 1.28);
+        item.target.base = tuneCinemaColor(baseRaw,   0.14, 0.24, 1.20);
         return true;
       } catch (e) {
         return false;
